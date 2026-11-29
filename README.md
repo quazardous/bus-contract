@@ -160,6 +160,40 @@ Upgrading from 0.4: [MIGRATION-0.5.md](https://github.com/quazardous/bus-contrac
   how to publish, read again and relay events, and why they are shaped
   this way.
 
+## Stability: 1.x
+
+`bus-contract` follows [Semantic Versioning](https://semver.org). From
+1.0 on, no 1.x release breaks code that compiled against an earlier
+1.x, on either side of the contract:
+
+- **Libraries and applications** (the callers): every public item
+  (traits, types, functions, macros, constants) keeps its name, its
+  path and its signature; the typed calls on `dyn Bus` stay.
+- **Implementations of `Bus`:** a method added to `Bus` in 1.x comes
+  with a default body, so an existing implementation keeps compiling;
+  the required methods do not change.
+- **Behaviour:** each property of
+  [GUARANTEES.md](https://github.com/quazardous/bus-contract/blob/main/GUARANTEES.md)
+  keeps its id and its meaning. A 1.x release may add properties; it
+  never weakens one, and never reuses an id for something else.
+- **Point and listener ids:** an id the 1.0 rules accept stays valid.
+- **No dependencies, no `unsafe`:** both stay for all of 1.x.
+
+What 1.x does not promise:
+
+- Raising the MSRV (1.95 today) is a minor release, never a patch.
+- Enums marked `#[non_exhaustive]` (such as `IdError`) may gain
+  variants in a minor release.
+- Text meant for people may change in any release: `Display` and
+  `Debug` output, error messages, the format of `order_dump`.
+- The capability crates (`bus-contract-defer`, `-timings`, `-journal`,
+  `-crossing`) are versioned on their own and are not covered by this
+  promise; each says its own status in its README.
+
+A change that would break any of the above waits for 2.0, with a
+migration guide like
+[MIGRATION-0.5.md](https://github.com/quazardous/bus-contract/blob/main/MIGRATION-0.5.md).
+
 ## Not included
 
 - Transport across processes: a relay reads, takes in and answers; a

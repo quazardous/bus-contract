@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+Requires `bus-contract` 1 and `bus-contract-journal` 0.3, the core declared stable. No change
+to this crate's API; breaking only because the core's types it uses
+now come from `bus-contract` 1.
+
 ## 0.2.0
 
 Breaking, with `bus-contract` 0.5.0: this crate owns its contract.
