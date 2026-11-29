@@ -1,6 +1,16 @@
 # Changelog
 
-## 1.0.0 (unreleased)
+## 1.0.0
+
+The API of 0.5.0, declared stable: no code change since 0.5.0.
+
+- The README states the 1.x promise under "Stability: 1.x": SemVer, the
+  public items and the required `Bus` methods kept, a method added to
+  `Bus` only with a default body, the properties of GUARANTEES.md never
+  weakened, and what is not promised (MSRV raised in a minor release,
+  `#[non_exhaustive]` enums, text meant for people, the capability
+  crates).
+- The capability crates move to 0.3.0, requiring `bus-contract` 1.
 
 Documentation:
 

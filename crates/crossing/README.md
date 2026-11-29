@@ -51,7 +51,7 @@ that proves it.
 ## Versions
 
 Released on its own, with its own [CHANGELOG](CHANGELOG.md). Needs
-`bus-contract` 0.5. See
+`bus-contract` 1. See
 [RELEASING.md](https://github.com/quazardous/bus-contract/blob/main/RELEASING.md)
 for the repository's crates and their publish order.
 
